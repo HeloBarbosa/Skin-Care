@@ -1,0 +1,554 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Especialidades | Dra. [Nome] — Dermatologia</title>
+  <meta name="description" content="Conheça as áreas de atuação em dermatologia da Dra. [Nome].">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* ABERTURA */
+
+    .spec-hero {
+      min-height: 470px;
+      display: grid;
+      grid-template-columns: 1fr 0.85fr;
+      align-items: center;
+      gap: 60px;
+      padding: 65px max(24px, calc((100vw - 1180px)/2));
+      background:
+        radial-gradient(circle at 5% 90%, #DCE5D8, transparent 40%),
+        linear-gradient(110deg, #F8F7F1, #EEF1EA);
+      overflow: hidden;
+    }
+
+    .spec-hero h1 {
+      font-family: var(--serif);
+      font-size: clamp(43px, 5vw, 68px);
+      line-height: 1.12;
+      font-weight: 500;
+      color: var(--green-dark);
+      margin: 22px 0;
+    }
+
+    .spec-hero h1 em {
+      color: var(--green);
+    }
+
+    .spec-hero p {
+      max-width: 470px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.9;
+      margin-bottom: 28px;
+    }
+
+    .spec-hero-image {
+      height: 410px;
+      border-radius: 48% 0 0 18%;
+      background:
+        url("https://images.unsplash.com/photo-1616394584738-fc6e612e71b9?auto=format&fit=crop&w=1200&q=85")
+        center / cover;
+    }
+
+    /* INTRODUÇÃO */
+
+    .spec-intro {
+      text-align: center;
+      max-width: 720px;
+      margin: auto;
+      padding: 100px 24px 55px;
+    }
+
+    .spec-intro h2 {
+      font-family: var(--serif);
+      color: var(--green-dark);
+      font-size: clamp(34px, 4vw, 48px);
+      font-weight: 500;
+      line-height: 1.2;
+      margin: 17px 0;
+    }
+
+    .spec-intro h2 em {
+      color: var(--green);
+    }
+
+    .spec-intro p {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    /* CARDS DAS ESPECIALIDADES */
+
+    .spec-gallery {
+      background: white;
+      padding: 0 0 105px;
+    }
+
+    .spec-gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 28px;
+    }
+
+    .spec-item {
+      position: relative;
+      min-height: 390px;
+      overflow: hidden;
+      border-radius: 4px;
+      background: var(--sage-light);
+      isolation: isolate;
+    }
+
+    .spec-item img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .7s ease;
+      z-index: -2;
+    }
+
+    .spec-item:hover img {
+      transform: scale(1.05);
+    }
+
+    .spec-item::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(30, 48, 34, .82),
+        rgba(30, 48, 34, .05) 75%
+      );
+      z-index: -1;
+    }
+
+    .spec-item-content {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      padding: 35px;
+      color: white;
+    }
+
+    .spec-item-content span {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      color: #DCE6DC;
+    }
+
+    .spec-item-content h3 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: 34px;
+      margin: 10px 0;
+    }
+
+    .spec-item-content p {
+      max-width: 390px;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #F1F3EE;
+    }
+
+    /* SEÇÃO DE CUIDADO */
+
+    .spec-care {
+      padding: 100px 0;
+      background: var(--sage-pale);
+    }
+
+    .spec-care-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      gap: 75px;
+    }
+
+    .spec-care-image {
+      min-height: 490px;
+      border-radius: 150px 20px 20px 20px;
+      background:
+        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1100&q=85")
+        center / cover;
+    }
+
+    .spec-care-content h2 {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(35px, 4vw, 48px);
+      line-height: 1.2;
+      color: var(--green-dark);
+      margin: 18px 0;
+    }
+
+    .spec-care-content h2 em {
+      color: var(--green);
+    }
+
+    .spec-care-content p {
+      font-size: 14px;
+      line-height: 2;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .spec-care-note {
+      margin-top: 30px;
+      padding: 22px;
+      background: white;
+      border-left: 3px solid var(--sage);
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    /* PASSO A PASSO */
+
+    .spec-approach {
+      padding: 95px 0;
+      background: white;
+    }
+
+    .spec-approach-heading {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 55px;
+    }
+
+    .spec-approach-heading h2 {
+      font-family: var(--serif);
+      font-size: clamp(34px, 4vw, 46px);
+      font-weight: 500;
+      color: var(--green-dark);
+      margin: 16px 0;
+    }
+
+    .spec-approach-heading p {
+      font-size: 14px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .spec-steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 35px;
+    }
+
+    .spec-step {
+      border-top: 1px solid #D8E1D6;
+      padding-top: 25px;
+    }
+
+    .spec-step-number {
+      color: var(--sage);
+      font-family: var(--serif);
+      font-size: 34px;
+    }
+
+    .spec-step h3 {
+      color: var(--green-dark);
+      font-family: var(--serif);
+      font-size: 23px;
+      font-weight: 500;
+      margin: 12px 0;
+    }
+
+    .spec-step p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.9;
+    }
+
+    /* CHAMADA FINAL */
+
+    .spec-cta {
+      text-align: center;
+      padding: 95px 24px;
+      background: var(--green-dark);
+      color: white;
+    }
+
+    .spec-cta .eyebrow {
+      color: #C4D2C3;
+    }
+
+    .spec-cta h2 {
+      max-width: 650px;
+      margin: 18px auto;
+      font-family: var(--serif);
+      font-size: clamp(35px, 4vw, 49px);
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .spec-cta h2 em {
+      color: #C4D2C3;
+    }
+
+    .spec-cta p {
+      color: #DCE6DC;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 27px;
+    }
+
+    /* RESPONSIVO */
+
+    @media (max-width: 850px) {
+      .spec-hero {
+        grid-template-columns: 1fr;
+        padding: 60px 24px;
+        gap: 35px;
+      }
+
+      .spec-hero-image {
+        height: 360px;
+        margin-left: 10%;
+      }
+
+      .spec-care-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+      }
+
+      .spec-care-image {
+        min-height: 380px;
+      }
+
+      .spec-steps {
+        grid-template-columns: 1fr;
+        gap: 28px;
+      }
+    }
+
+    @media (max-width: 580px) {
+      .spec-gallery-grid {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .spec-item {
+        min-height: 340px;
+      }
+
+      .spec-item-content {
+        padding: 25px;
+      }
+
+      .spec-item-content h3 {
+        font-size: 29px;
+      }
+
+      .spec-intro {
+        padding-top: 75px;
+      }
+
+      .spec-care {
+        padding: 75px 0;
+      }
+
+      .spec-care-image {
+        min-height: 320px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<!-- CABEÇALHO -->
+
+<header>
+  <div class="container navbar">
+
+    <a class="logo" href="index.html">
+
+    <img src="images/logo2.png"
+       alt="Logo Dra. Silvia Falda"
+       class="logo-icon">
+
+  <span>
+    <span class="logo-name">Dra. Silvia Falda</span>
+    <span class="logo-subtitle">DERMATOLOGIA</span>
+  </span>
+
+</a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="index.html">Início</a>
+      <a href="quemsou.html">Quem sou eu</a>
+      <a href="especialidades.html" style="color: var(--sage);">Especialidades</a>
+      <a href="localizacao.html">Localização</a>
+    </nav>
+
+    <a href="https://wa.me/5500000000000"
+       class="btn"
+       target="_blank"
+       rel="noopener noreferrer">
+      Agendar consulta →
+    </a>
+
+    <button class="menu-toggle" id="menuToggle"
+      aria-label="Abrir menu" aria-expanded="false">
+      ☰
+    </button>
+
+  </div>
+</header>
+
+
+<main>
+
+  <!-- ABERTURA -->
+
+  <section class="spec-hero">
+
+    <div>
+      <div class="eyebrow">
+        Dermatologia
+      </div>
+
+      <h1>
+        Cuidado completo
+        para a sua pele,
+        <em>em cada fase.</em>
+      </h1>
+
+      <p>
+        A dermatologia olha para muito além da aparência.
+        É um cuidado que envolve saúde, bem-estar e atenção
+        às particularidades de cada pessoa.
+      </p>
+
+      <a href="#areas" class="btn">
+        Conheça as especialidades →
+      </a>
+    </div>
+
+    <div class="spec-hero-image"></div>
+
+  </section>
+
+
+  <!-- INTRODUÇÃO -->
+
+  <section class="spec-intro">
+    <div class="eyebrow">
+      Áreas de atuação
+    </div>
+
+    <h2>
+      Cada detalhe merece
+      <em>atenção e cuidado.</em>
+    </h2>
+
+    <p>
+      Conheça as áreas de atuação e saiba mais sobre os cuidados
+      dermatológicos que podem fazer parte da sua jornada.
+    </p>
+  </section>
+
+
+  <!-- ESPECIALIDADES -->
+
+  <section class="spec-gallery" id="areas">
+    <div class="container">
+
+      <div class="spec-gallery-grid">
+
+        <article class="spec-item">
+          <img
+            src="images/"
+            alt="Cuidados com a pele"
+          >
+
+          <div class="spec-item-content">
+
+            <h3>Pele</h3>
+            <p>
+              Atenção à saúde da pele, suas características
+              e necessidades em diferentes fases da vida.
+            </p>
+          </div>
+        </article>
+
+
+       
+
+      </div>
+    </div>
+  </section>
+
+
+  <!-- CHAMADA FINAL -->
+
+  <section class="spec-cta">
+
+    <div class="eyebrow">
+      Agende sua consulta
+    </div>
+
+    <h2>
+      O primeiro passo para cuidar
+      de você <em>começa aqui.</em>
+    </h2>
+
+    <p>
+      Entre em contato e agende seu atendimento.
+      Será um prazer receber você.
+    </p>
+
+    <a href="https://wa.me/5500000000000"
+       class="btn btn-light"
+       target="_blank"
+       rel="noopener noreferrer">
+      Falar pelo WhatsApp →
+    </a>
+
+  </section>
+
+</main>
+
+
+<!-- RODAPÉ -->
+
+<footer>
+  © <span id="year"></span>
+  Dra. [Nome] · Dermatologia.
+  Todos os direitos reservados.
+</footer>
+
+
+<!-- WHATSAPP -->
+
+<a href="https://wa.me/5500000000000"
+   target="_blank"
+   rel="noopener noreferrer"
+   class="whatsapp"
+   aria-label="WhatsApp">
+  ✆
+</a>
+
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,485 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Localização | Dra. [Nome] — Dermatologia</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/style.css">
+
+  <style>
+    /* CONFIGURAÇÕES GERAIS */
+    .location-page {
+      background: var(--cream, #f8f7f2);
+      color: var(--text, #333b34);
+      overflow: hidden;
+    }
+
+    .loc-container {
+      width: min(1120px, calc(100% - 48px));
+      margin: 0 auto;
+    }
+
+    .loc-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: var(--sage, #879b83);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+    }
+
+    .loc-eyebrow::before {
+      content: "";
+      width: 25px;
+      height: 1px;
+      background: currentColor;
+    }
+
+    .loc-title {
+      margin: 20px 0;
+      color: var(--dark, #344238);
+      font-family: "Playfair Display", serif;
+      font-size: clamp(38px, 5vw, 58px);
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    .loc-description {
+      color: #777e75;
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    /* CABEÇALHO DA PÁGINA */
+    .loc-hero {
+      padding: 100px 0 85px;
+      background: #e9ede5;
+      text-align: center;
+    }
+
+    .loc-hero-content {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .loc-hero .loc-eyebrow::before {
+      display: none;
+    }
+
+    .loc-hero .loc-title {
+      font-size: clamp(42px, 6vw, 66px);
+    }
+
+    .loc-hero .loc-description {
+      max-width: 510px;
+      margin: 0 auto;
+    }
+
+    /* SEÇÃO DE LOCALIZAÇÃO */
+    .loc-info-section {
+      padding: 100px 0 115px;
+    }
+
+    .loc-section-heading {
+      max-width: 650px;
+      margin: 0 auto 55px;
+      text-align: center;
+    }
+
+    .loc-section-heading .loc-eyebrow::before {
+      display: none;
+    }
+
+    .loc-section-heading .loc-title {
+      font-size: clamp(34px, 4vw, 48px);
+    }
+
+    .loc-section-heading .loc-description {
+      max-width: 500px;
+      margin: 0 auto;
+    }
+
+    /* ENDEREÇO E MAPA */
+    .location-layout {
+      display: grid;
+      grid-template-columns: 0.8fr 1.2fr;
+      gap: 35px;
+      align-items: stretch;
+    }
+
+    /* CARTÃO DO ENDEREÇO */
+    .address-card {
+      background: #eeefe9;
+      padding: 45px 38px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .address-icon {
+      width: 52px;
+      height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #dce4d8;
+      color: #657b68;
+      border-radius: 50%;
+      font-size: 25px;
+      margin-bottom: 30px;
+    }
+
+    .address-card h2 {
+      font-family: "Playfair Display", serif;
+      font-size: 32px;
+      font-weight: 400;
+      color: #344238;
+      margin: 18px 0;
+      line-height: 1.25;
+    }
+
+    .address-card p {
+      color: #777e75;
+      font-size: 15px;
+      line-height: 2;
+      margin: 0 0 25px;
+    }
+
+    .address-card strong {
+      color: #465749;
+      font-weight: 600;
+    }
+
+    /* BOTÃO DE ROTA */
+    .loc-route-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-top: 8px;
+      padding: 16px 25px;
+      background: var(--sage, #879b83);
+      color: white;
+      font-family: "DM Sans", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.3s;
+    }
+
+    .loc-route-button:hover {
+      background: var(--dark, #344238);
+      transform: translateY(-2px);
+    }
+
+    /* MAPA */
+    .map-container {
+      min-height: 430px;
+      overflow: hidden;
+      background: #e5e8e1;
+      box-shadow: 0 15px 40px rgba(40, 50, 40, 0.07);
+    }
+
+    .map-container iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      min-height: 430px;
+      border: 0;
+    }
+
+    /* MENSAGEM FINAL */
+    .loc-welcome {
+      padding: 90px 24px;
+      background: #657b68;
+      color: white;
+      text-align: center;
+    }
+
+    .loc-welcome-inner {
+      max-width: 650px;
+      margin: 0 auto;
+    }
+
+    .loc-welcome .loc-eyebrow {
+      color: #dce5d8;
+    }
+
+    .loc-welcome .loc-eyebrow::before {
+      display: none;
+    }
+
+    .loc-welcome .loc-title {
+      margin: 22px 0;
+      color: white;
+      font-size: clamp(36px, 4vw, 52px);
+    }
+
+    .loc-welcome p {
+      color: rgba(255,255,255,0.82);
+      font-size: 15px;
+      line-height: 1.9;
+    }
+
+    .loc-welcome-button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 16px 28px;
+      background: #f8f7f2;
+      color: #526954;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: 0.3s;
+    }
+
+    .loc-welcome-button:hover {
+      background: white;
+      transform: translateY(-2px);
+    }
+
+    /* RESPONSIVIDADE */
+    @media (max-width: 800px) {
+      .loc-hero {
+        padding: 80px 0 70px;
+      }
+
+      .loc-info-section {
+        padding: 75px 0;
+      }
+
+      .location-layout {
+        grid-template-columns: 1fr;
+        gap: 25px;
+      }
+
+      .address-card {
+        padding: 35px 28px;
+      }
+
+      .map-container,
+      .map-container iframe {
+        min-height: 350px;
+      }
+
+      .loc-welcome {
+        padding: 75px 22px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .loc-container {
+        width: calc(100% - 36px);
+      }
+
+      .loc-hero {
+        padding: 70px 0 60px;
+      }
+
+      .address-card h2 {
+        font-size: 28px;
+      }
+
+      .map-container,
+      .map-container iframe {
+        min-height: 300px;
+      }
+    }
+  </style>
+</head>
+
+<body class="location-page">
+
+  <!-- CABEÇALHO -->
+  <header>
+    <div class="container navbar">
+
+      <a class="logo" href="index.html">
+
+  <img src="images/logo2.png"
+       alt="Logo Dra. Silvia Falda"
+       class="logo-icon">
+
+  <span>
+    <span class="logo-name">Dra. Silvia Falda</span>
+    <span class="logo-subtitle">DERMATOLOGIA</span>
+  </span>
+
+</a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Início</a>
+        <a href="quemsou.html">Quem sou eu</a>
+        <a href="especialidades.html">Especialidades</a>
+        <a href="localizacao.html" style="color: var(--sage);">Localização</a>
+      </nav>
+
+      <a href="https://wa.me/5500000000000"
+        class="btn" target="_blank" rel="noopener noreferrer">
+        Agendar consulta →
+      </a>
+
+      <button class="menu-toggle" id="menuToggle"
+        aria-label="Abrir menu" aria-expanded="false">
+        ☰
+      </button>
+
+    </div>
+  </header>
+
+  <main>
+
+    <!-- APRESENTAÇÃO -->
+    <section class="loc-hero">
+
+      <div class="loc-container">
+        <div class="loc-hero-content">
+
+          <span class="loc-eyebrow">Onde estamos</span>
+
+          <h1 class="loc-title">
+            Venha nos visitar.
+          </h1>
+
+          <p class="loc-description">
+            Será um prazer receber você em nosso consultório.
+            Preparamos um ambiente acolhedor para que sua experiência
+            seja confortável desde a chegada.
+          </p>
+
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ENDEREÇO E MAPA -->
+    <section class="loc-info-section">
+
+      <div class="loc-container">
+
+        <div class="loc-section-heading">
+
+          <span class="loc-eyebrow">Encontre nosso espaço</span>
+
+          <h2 class="loc-title">
+            Estamos esperando por você.
+          </h2>
+
+          <p class="loc-description">
+            Confira nosso endereço e visualize no mapa
+            como chegar até o consultório.
+          </p>
+
+        </div>
+
+        <div class="location-layout">
+
+          <!-- ENDEREÇO -->
+          <div class="address-card">
+
+            <span class="address-icon">⌖</span>
+
+            <span class="loc-eyebrow">Nosso endereço</span>
+
+            <h2>Onde você nos encontra</h2>
+
+            <p>
+              <strong>[Nome do consultório]</strong><br>
+              [Rua e número]<br>
+              [Complemento ou sala]<br>
+              [Bairro] — [Cidade / Estado]<br>
+              CEP: [00000-000]
+            </p>
+
+            <a
+              class="loc-route-button"
+              href="https://www.google.com/maps/search/?api=1&query=ENDERECO_DO_CONSULTORIO"
+              target="_blank"
+              rel="noopener noreferrer">
+              Como chegar ↗
+            </a>
+
+          </div>
+
+          <!-- GOOGLE MAPS -->
+          <div class="map-container">
+
+            <iframe
+              src="COLE_AQUI_O_LINK_DE_INCORPORACAO_DO_GOOGLE_MAPS"
+              width="100%"
+              height="100%"
+              style="border:0;"
+              allowfullscreen=""
+              loading="lazy"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Localização do consultório">
+            </iframe>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- MENSAGEM FINAL -->
+    <section class="loc-welcome">
+
+      <div class="loc-welcome-inner">
+
+        <span class="loc-eyebrow">Será um prazer receber você</span>
+
+        <h2 class="loc-title">
+          Seu cuidado começa com um primeiro passo.
+        </h2>
+
+        <p>
+          Agende sua consulta e venha conhecer nosso espaço.
+          Estamos prontas para receber você com atenção,
+          carinho e dedicação.
+        </p>
+
+        <a
+          class="loc-welcome-button"
+          href="https://wa.me/5500000000000"
+          target="_blank"
+          rel="noopener noreferrer">
+          Agendar minha consulta →
+        </a>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- RODAPÉ -->
+  <footer>
+    <div class="container">
+      <p>
+        © <span id="year"></span> Dra. [Nome] · Dermatologia.
+        Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- JAVASCRIPT -->
+  <script src="js/script.js"></script>
+
+</body>
+</html>
