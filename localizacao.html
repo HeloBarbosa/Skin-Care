@@ -14,11 +14,10 @@
   <link rel="stylesheet" href="css/style.css">
 
   <style>
-    /* CONFIGURAÇÕES GERAIS */
     .location-page {
       background: var(--cream, #f8f7f2);
       color: var(--text, #333b34);
-      overflow: hidden;
+      overflow-x: hidden;
     }
 
     .loc-container {
@@ -29,6 +28,7 @@
     .loc-eyebrow {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 10px;
       color: var(--sage, #879b83);
       font-size: 11px;
@@ -59,16 +59,19 @@
       line-height: 1.9;
     }
 
-    /* CABEÇALHO DA PÁGINA */
+    /* APRESENTAÇÃO */
+
     .loc-hero {
-      padding: 100px 0 85px;
+      padding: 90px 0 85px;
       background: #e9ede5;
       text-align: center;
     }
 
     .loc-hero-content {
+      width: 100%;
       max-width: 650px;
       margin: 0 auto;
+      text-align: center;
     }
 
     .loc-hero .loc-eyebrow::before {
@@ -77,14 +80,36 @@
 
     .loc-hero .loc-title {
       font-size: clamp(42px, 6vw, 66px);
+      text-align: center;
+      margin: 20px 0 30px;
     }
 
     .loc-hero .loc-description {
       max-width: 510px;
       margin: 0 auto;
+      text-align: center;
     }
 
-    /* SEÇÃO DE LOCALIZAÇÃO */
+    /* FOTO DA FACHADA */
+
+    .loc-hero-image {
+      width: min(1000px, calc(100% - 48px));
+      height: 480px;
+      margin: 30px auto 35px;
+      overflow: hidden;
+      box-shadow: 0 15px 40px rgba(40, 50, 40, 0.10);
+    }
+
+    .loc-hero-image img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* LOCALIZAÇÃO */
+
     .loc-info-section {
       padding: 100px 0 115px;
     }
@@ -108,7 +133,8 @@
       margin: 0 auto;
     }
 
-    /* ENDEREÇO E MAPA */
+    /* ENDEREÇO E IMAGEM */
+
     .location-layout {
       display: grid;
       grid-template-columns: 0.8fr 1.2fr;
@@ -117,6 +143,7 @@
     }
 
     /* CARTÃO DO ENDEREÇO */
+
     .address-card {
       background: #eeefe9;
       padding: 45px 38px;
@@ -161,6 +188,7 @@
     }
 
     /* BOTÃO DE ROTA */
+
     .loc-route-button {
       display: inline-flex;
       align-items: center;
@@ -184,7 +212,8 @@
       transform: translateY(-2px);
     }
 
-    /* MAPA */
+    /* IMAGEM AO LADO DO ENDEREÇO */
+
     .map-container {
       min-height: 430px;
       overflow: hidden;
@@ -192,15 +221,17 @@
       box-shadow: 0 15px 40px rgba(40, 50, 40, 0.07);
     }
 
-    .map-container iframe {
+    .map-container img {
       display: block;
       width: 100%;
       height: 100%;
       min-height: 430px;
-      border: 0;
+      object-fit: cover;
+      object-position: center;
     }
 
     /* MENSAGEM FINAL */
+
     .loc-welcome {
       padding: 90px 24px;
       background: #657b68;
@@ -253,9 +284,15 @@
     }
 
     /* RESPONSIVIDADE */
+
     @media (max-width: 800px) {
       .loc-hero {
         padding: 80px 0 70px;
+      }
+
+      .loc-hero-image {
+        height: 350px;
+        margin-top: 30px;
       }
 
       .loc-info-section {
@@ -272,7 +309,7 @@
       }
 
       .map-container,
-      .map-container iframe {
+      .map-container img {
         min-height: 350px;
       }
 
@@ -290,12 +327,22 @@
         padding: 70px 0 60px;
       }
 
+      .loc-hero-image {
+        width: calc(100% - 36px);
+        height: 260px;
+        margin: 25px auto 30px;
+      }
+
+      .loc-hero .loc-title {
+        font-size: 42px;
+      }
+
       .address-card h2 {
         font-size: 28px;
       }
 
       .map-container,
-      .map-container iframe {
+      .map-container img {
         min-height: 300px;
       }
     }
@@ -305,21 +352,22 @@
 <body class="location-page">
 
   <!-- CABEÇALHO -->
+
   <header>
     <div class="container navbar">
 
       <a class="logo" href="index.html">
 
-  <img src="images/logo2.png"
-       alt="Logo Dra. Silvia Falda"
-       class="logo-icon">
+        <img src="images/logo2.png"
+             alt="Logo Dra. Silvia Falda"
+             class="logo-icon">
 
-  <span>
-    <span class="logo-name">Dra. Silvia Falda</span>
-    <span class="logo-subtitle">DERMATOLOGIA</span>
-  </span>
+        <span>
+          <span class="logo-name">Dra. Silvia Falda</span>
+          <span class="logo-subtitle">DERMATOLOGIA</span>
+        </span>
 
-</a>
+      </a>
 
       <nav class="nav-links" id="navLinks">
         <a href="index.html">Início</a>
@@ -328,13 +376,17 @@
         <a href="localizacao.html" style="color: var(--sage);">Localização</a>
       </nav>
 
-      <a href="https://wa.me/5500000000000"
-        class="btn" target="_blank" rel="noopener noreferrer">
+      <a href="https://wa.me/351933600151"
+         class="btn"
+         target="_blank"
+         rel="noopener noreferrer">
         Agendar consulta →
       </a>
 
-      <button class="menu-toggle" id="menuToggle"
-        aria-label="Abrir menu" aria-expanded="false">
+      <button class="menu-toggle"
+              id="menuToggle"
+              aria-label="Abrir menu"
+              aria-expanded="false">
         ☰
       </button>
 
@@ -344,16 +396,35 @@
   <main>
 
     <!-- APRESENTAÇÃO -->
+
     <section class="loc-hero">
 
       <div class="loc-container">
         <div class="loc-hero-content">
 
-          <span class="loc-eyebrow">Onde estamos</span>
-
           <h1 class="loc-title">
             Venha nos visitar.
           </h1>
+
+        </div>
+      </div>
+
+      <!-- FOTO DA FACHADA -->
+
+      <div class="loc-hero-image">
+
+        <img
+          src="images/fachada2.jpeg"
+          alt="Fachada do consultório da Dra. Silvia Falda"
+        >
+
+      </div>
+
+      <!-- TEXTO ABAIXO DA FOTO -->
+
+      <div class="loc-container">
+
+        <div class="loc-hero-content">
 
           <p class="loc-description">
             Será um prazer receber você em nosso consultório.
@@ -362,36 +433,25 @@
           </p>
 
         </div>
-      </div>
 
-      <section>
-        <!-- FOTO DO CONSULTÓRIO -->
-<div class="loc-hero-image">
-  <img
-    src="images/consultorio2.jpeg"
-    alt="Ambiente do consultório da Dra. Silvia Falda"
-  >
-</div>
-      </section>
+      </div>
 
     </section>
 
-    <!-- ENDEREÇO E MAPA -->
+    <!-- ENDEREÇO E FOTO -->
+
     <section class="loc-info-section">
 
       <div class="loc-container">
 
         <div class="loc-section-heading">
 
-          <span class="loc-eyebrow">Encontre nosso espaço</span>
-
           <h2 class="loc-title">
             Estamos esperando por você.
           </h2>
 
           <p class="loc-description">
-            Confira nosso endereço e visualize no mapa
-            como chegar até o consultório.
+            Confira nosso endereço e visualize nosso espaço.
           </p>
 
         </div>
@@ -399,6 +459,7 @@
         <div class="location-layout">
 
           <!-- ENDEREÇO -->
+
           <div class="address-card">
 
             <span class="address-icon">⌖</span>
@@ -408,36 +469,33 @@
             <h2>Onde você nos encontra</h2>
 
             <p>
-              <strong>[Nome do consultório]</strong><br>
-              [Rua e número]<br>
-              [Complemento ou sala]<br>
-              [Bairro] — [Cidade / Estado]<br>
-              CEP: [00000-000]
+              <strong>Skin & Care</strong><br>
+              Rua Dr Joao de Barros, 41<br>
+              Loja B R/C<br>
+              Figueira da Foz, Portugal<br>
+              CEP: 3080-345
             </p>
 
             <a
               class="loc-route-button"
-              href="https://www.google.com/maps/search/?api=1&query=ENDERECO_DO_CONSULTORIO"
+              href="https://www.google.com/maps/place//data=!4m2!3m1!1s0xd2237f812cc831d:0x7759147c6b803904?sa=X&ved=1t:8290&ictx=111"
               target="_blank"
               rel="noopener noreferrer">
+
               Como chegar ↗
+
             </a>
 
           </div>
 
-          <!-- GOOGLE MAPS -->
+          <!-- FOTO DO CONSULTÓRIO -->
+
           <div class="map-container">
 
-            <iframe
-              src="COLE_AQUI_O_LINK_DE_INCORPORACAO_DO_GOOGLE_MAPS"
-              width="100%"
-              height="100%"
-              style="border:0;"
-              allowfullscreen=""
-              loading="lazy"
-              referrerpolicy="no-referrer-when-downgrade"
-              title="Localização do consultório">
-            </iframe>
+            <img
+              src="images/mapa.png"
+              alt="Interior do consultório da Dra. Silvia Falda"
+            >
 
           </div>
 
@@ -448,11 +506,14 @@
     </section>
 
     <!-- MENSAGEM FINAL -->
+
     <section class="loc-welcome">
 
       <div class="loc-welcome-inner">
 
-        <span class="loc-eyebrow">Será um prazer receber você</span>
+        <span class="loc-eyebrow">
+          Será um prazer receber você
+        </span>
 
         <h2 class="loc-title">
           Seu cuidado começa com um primeiro passo.
@@ -466,10 +527,12 @@
 
         <a
           class="loc-welcome-button"
-          href="https://wa.me/5500000000000"
+          href="https://wa.me/351933600151"
           target="_blank"
           rel="noopener noreferrer">
+
           Agendar minha consulta →
+
         </a>
 
       </div>
@@ -479,6 +542,7 @@
   </main>
 
   <!-- RODAPÉ -->
+
   <footer>
     <div class="container">
       <p>
@@ -488,7 +552,9 @@
   </footer>
 
   <!-- JAVASCRIPT -->
+
   <script src="js/script.js"></script>
 
 </body>
 </html>
+```
