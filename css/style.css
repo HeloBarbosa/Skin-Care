@@ -488,6 +488,143 @@ header {
   margin-bottom: 20px;
 }
 
+/* ========================================
+   MINHA HISTÓRIA - LINHA DO TEMPO
+======================================== */
+
+.my-story {
+  padding: 100px 0;
+  background: #FFFFFF;
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  align-items: center;
+  gap: 85px;
+  max-width: 1050px;
+  margin: 65px auto 0;
+}
+
+/* FOTOGRAFIA */
+
+.story-photo {
+  height: 600px;
+  overflow: hidden;
+  border-radius: 150px 25px 25px 25px;
+}
+
+.story-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* LINHA DO TEMPO */
+
+.story-timeline {
+  position: relative;
+  padding-left: 32px;
+}
+
+.story-timeline::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 8px;
+  bottom: 12px;
+  width: 1px;
+  background: #C5D3C5;
+}
+
+.story-item {
+  position: relative;
+  padding-bottom: 32px;
+}
+
+.story-item:last-child {
+  padding-bottom: 0;
+}
+
+.story-dot {
+  position: absolute;
+  left: -32px;
+  top: 5px;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--sage);
+  border: 3px solid white;
+  outline: 1px solid var(--sage);
+}
+
+.story-label {
+  display: block;
+  color: #819482;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}
+
+.story-item h3 {
+  font-family: var(--serif);
+  color: var(--green-dark);
+  font-size: 23px;
+  font-weight: 500;
+  margin-bottom: 8px;
+}
+
+.story-item p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* TABLET E MOBILE */
+
+@media (max-width: 850px) {
+
+  .my-story {
+    padding: 70px 0;
+  }
+
+  .story-grid {
+    grid-template-columns: 1fr;
+    gap: 45px;
+    margin-top: 40px;
+  }
+
+  .story-photo {
+    height: 450px;
+    max-width: 500px;
+    width: 100%;
+    margin: auto;
+  }
+
+  .story-timeline {
+    max-width: 600px;
+    margin: auto;
+    width: 100%;
+  }
+
+}
+
+@media (max-width: 480px) {
+
+  .story-photo {
+    height: 380px;
+    border-radius: 100px 20px 20px 20px;
+  }
+
+  .story-item h3 {
+    font-size: 21px;
+  }
+
+}
+
 
 /* ========================================
    RODAPÉ
