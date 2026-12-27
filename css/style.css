@@ -317,15 +317,7 @@ header {
   gap: 75px;
 }
 
-.about-image {
-  height: 390px;
 
-  border-radius: 150px 25px 25px 25px;
-
-  background:
-    url("https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=1000&q=85")
-    center / cover;
-}
 
 
 /* ========================================
